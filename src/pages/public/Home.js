@@ -1,78 +1,69 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import Hero from '../../components/public/Hero';
+import React, { useState } from 'react';
+import Modal from '../../components/ui/Modal/Modal';
+import './Home.css';
 
 const Home = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div className="home-page">
-      <Hero 
-        title="Hotel Lavaggi"
-        subtitle="Tu refugio frente al mar en La Lucila del Mar"
-        primaryButton={{ text: "Reservar ahora", link: "/disponibilidad" }}
-        secondaryButton={{ text: "Ver habitaciones", link: "/habitaciones" }}
-      />
-      
+      {/* Sección de Bienvenida */}
       <section className="welcome-section">
         <div className="container">
-          <div className="welcome-content">
-            <div className="welcome-text">
-              <h2>Bienvenido al Hotel Lavaggi</h2>
-              <p>
-                Disfruta de una experiencia única en nuestro hotel frente al mar en La Lucila del Mar. 
-                Ofrecemos confort, tranquilidad y un servicio personalizado para que tu estadía sea inolvidable.
-              </p>
-              <p>
-                Nuestras habitaciones están diseñadas para brindarte el máximo comfort, 
-                con vistas al mar y amenities de primera calidad.
-              </p>
-              <Link to="/habitaciones" className="btn btn-primary">
-                Explorar más
-              </Link>
-            </div>
-            <div className="welcome-image">
-              <img src="/images/lobby.jpg" alt="Lobby del Hotel Lavaggi" />
-            </div>
-          </div>
+          <h2>Bienvenido al Paraíso</h2>
+          <p>Descubre la experiencia única de hospedarte frente al mar con todo el confort y elegancia que te mereces.</p>
+          <button 
+            className="cta-button"
+            onClick={() => setIsModalOpen(true)}
+          >
+            Reservar Ahora
+          </button>
         </div>
       </section>
 
-      <section className="featured-rooms">
+      {/* Sección de Habitaciones (Preview) */}
+      <section className="rooms-preview">
         <div className="container">
           <h2>Nuestras Habitaciones</h2>
           <div className="rooms-grid">
             <div className="room-card">
-              <img src="/images/room-standard.jpg" alt="Habitación Standard" />
-              <div className="room-info">
-                <h3>Habitación Standard</h3>
-                <p>Desde $350/noche</p>
-                <Link to="/disponibilidad" className="btn btn-primary">
-                  Reservar
-                </Link>
-              </div>
+              <div className="room-image"></div>
+              <h3>Habitación Standard</h3>
+              <p>Comodidad y estilo a un precio accesible</p>
+              <span>Desde $100/noche</span>
             </div>
             <div className="room-card">
-              <img src="/images/room-superior.jpg" alt="Habitación Superior" />
-              <div className="room-info">
-                <h3>Habitación Superior</h3>
-                <p>Desde $450/noche</p>
-                <Link to="/disponibilidad" className="btn btn-primary">
-                  Reservar
-                </Link>
-              </div>
+              <div className="room-image"></div>
+              <h3>Habitación Deluxe</h3>
+              <p>Vistas al mar y amenities premium</p>
+              <span>Desde $180/noche</span>
             </div>
             <div className="room-card">
-              <img src="/images/room-deluxe.jpg" alt="Suite Deluxe" />
-              <div className="room-info">
-                <h3>Suite Deluxe</h3>
-                <p>Desde $600/noche</p>
-                <Link to="/disponibilidad" className="btn btn-primary">
-                  Reservar
-                </Link>
-              </div>
+              <div className="room-image"></div>
+              <h3>Suite Presidencial</h3>
+              <p>Lujo y espacio para experiencias únicas</p>
+              <span>Desde $300/noche</span>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Modal de Reserva */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Realizar Reserva"
+      >
+        <div className="reservation-modal">
+          <p>Próximamente: Formulario de reserva integrado con Firebase</p>
+          <button 
+            className="close-modal-btn"
+            onClick={() => setIsModalOpen(false)}
+          >
+            Cerrar
+          </button>
+        </div>
+      </Modal>
     </div>
   );
 };

@@ -1,0 +1,136 @@
+.home-page {
+  min-height: 100vh;
+}
+
+/* Sección de Bienvenida */
+.welcome-section {
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+  background: var(--color-light);
+}
+
+.welcome-section .container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.welcome-section h2 {
+  font-size: 2.5rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.welcome-section p {
+  font-size: 1.2rem;
+  color: var(--color-gray);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.cta-button {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: 1.1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Sección de Habitaciones */
+.rooms-preview {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-white);
+}
+
+.rooms-preview .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.rooms-preview h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--spacing-xl);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.room-card {
+  background: var(--color-light);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.room-image {
+  height: 200px;
+  background: linear-gradient(45deg, var(--color-primary-light), var(--color-primary-dark));
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-md);
+}
+
+.room-card h3 {
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.room-card p {
+  color: var(--color-gray);
+  margin-bottom: var(--spacing-sm);
+}
+
+.room-card span {
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+/* Modal de Reserva */
+.reservation-modal {
+  text-align: center;
+}
+
+.close-modal-btn {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  margin-top: var(--spacing-md);
+}
+
+.close-modal-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .welcome-section h2 {
+    font-size: 2rem;
+  }
+  
+  .rooms-preview h2 {
+    font-size: 1.8rem;
+  }
+}
